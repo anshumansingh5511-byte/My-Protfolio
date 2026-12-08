@@ -931,7 +931,7 @@ document.addEventListener('mouseout', (e) => {
 // Magnetic Button Physics
 function initMagneticButtons() {
   const magneticTargets = document.querySelectorAll(
-    'a[href="#projects"], a[href="#contact"], .skill-filter-btn, #submit-btn, button[onclick*="Resume"], #audio-toggle, #video-sound-btn'
+    'a[href="#projects"], a[href="#contact"], .skill-filter-btn, .event-filter-btn, #submit-btn, #reg-submit-btn, button[onclick*="Resume"], #audio-toggle, #video-sound-btn'
   );
 
   magneticTargets.forEach(btn => {
@@ -975,7 +975,8 @@ window.addEventListener('scroll', () => {
   sections.forEach(sec => {
     const top = sec.offsetTop;
     const height = sec.offsetHeight;
-    const id = sec.getAttribute('id');
+    const rawId = sec.getAttribute('id');
+    const id = rawId === 'event-registration' ? 'live-events' : rawId;
 
     if (scrollPos >= top && scrollPos < top + height) {
       navLinks.forEach(link => {
@@ -1061,6 +1062,254 @@ function filterSkills(category) {
   });
 
   showToast(`Filtering: ${category.toUpperCase()} Arsenal`, 'cpu');
+}
+
+/* ==========================================================================
+   11B. LIVE EVENT MODAL & INTERACTIVE HELPERS
+   ========================================================================== */
+function openEventModal() {
+  playUiSound('click');
+  const modal = document.getElementById('event-modal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeEventModal() {
+  playUiSound('click');
+  const modal = document.getElementById('event-modal');
+  if (modal) {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+  document.body.style.overflow = 'auto';
+}
+
+// Keep event registration hidden initially unless explicitly opened via registration button
+(function hideEventRegistrationOnLoad() {
+  const regSection = document.getElementById('event-registration');
+  if (regSection) {
+    regSection.classList.add('hidden', 'opacity-0');
+    regSection.style.display = 'none';
+  }
+})();
+
+function goToEventRegistration() {
+  playUiSound('click');
+  closeEventModal();
+
+  const regSection = document.getElementById('event-registration');
+  const regCard = document.getElementById('event-reg-card');
+  if (regSection) {
+    regSection.classList.remove('hidden');
+    regSection.style.display = 'block';
+    if (window.lucide) window.lucide.createIcons();
+    requestAnimationFrame(() => {
+      regSection.classList.remove('opacity-0');
+      regSection.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+  if (regCard) {
+    regCard.classList.add('border-cyan-400/70', 'shadow-[0_0_40px_rgba(56,189,248,0.25)]');
+    setTimeout(() => {
+      regCard.classList.remove('border-cyan-400/70', 'shadow-[0_0_40px_rgba(56,189,248,0.25)]');
+    }, 1800);
+  }
+  setTimeout(() => {
+    const nameInput = document.getElementById('reg-name');
+    if (nameInput) nameInput.focus({ preventScroll: true });
+  }, 550);
+}
+
+function closeEventRegistration() {
+  playUiSound('click');
+  const regSection = document.getElementById('event-registration');
+  const liveSection = document.getElementById('live-events');
+  if (regSection) {
+    regSection.classList.add('opacity-0', 'hidden');
+    regSection.style.display = 'none';
+  }
+  if (liveSection) {
+    liveSection.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function clearRegSource() {
+  playUiSound('click');
+  document.querySelectorAll('input[name="reg-source"]').forEach(el => {
+    el.checked = false;
+  });
+}
+
+// Connected Google Apps Script Web App URL (/exec) for silent automatic Google Form submission
+const EVENT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby8UPuZehQu3xotxGoB7dFNlLIYY_yNVroM7JwnWk__yNwEUJxNm88vvwZ8c_2QFPbYVA/exec';
+
+async function handleEventRegistration(e) {
+  e.preventDefault();
+  playUiSound('click');
+
+  const attendanceEl = document.querySelector('input[name="reg-attendance"]:checked');
+  const nameEl = document.getElementById('reg-name');
+  const phoneEl = document.getElementById('reg-phone');
+  const sourceEl = document.querySelector('input[name="reg-source"]:checked');
+
+  if (!attendanceEl) {
+    const attGroup = document.getElementById('reg-attendance-group');
+    if (attGroup) {
+      attGroup.classList.add('ring-1', 'ring-cyan-400', 'p-2', '-m-2');
+      attGroup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => attGroup.classList.remove('ring-1', 'ring-cyan-400', 'p-2', '-m-2'), 1600);
+    }
+    showToast('Please select whether you will attend the event.', 'alert-circle');
+    return;
+  }
+
+  const attendance = attendanceEl.value;
+  const name = nameEl ? nameEl.value.trim() : '';
+  const phone = phoneEl ? phoneEl.value.trim() : '';
+  const source = sourceEl ? sourceEl.value : '';
+
+  if (!name || !phone) {
+    showToast('Please enter your name and phone number.', 'alert-circle');
+    return;
+  }
+
+  // If the Google Apps Script Web App bridge isn't configured yet, avoid pretending submission succeeded
+  if (!EVENT_APPS_SCRIPT_URL) {
+    const prefillParams = new URLSearchParams();
+    prefillParams.append('usp', 'pp_url');
+    prefillParams.append('entry.877086558', attendance);
+    prefillParams.append('entry.1498135098', name);
+    if (source) prefillParams.append('entry.1424661284', source);
+    prefillParams.append('entry.2606285', phone);
+
+    const prefillUrl = `https://docs.google.com/forms/d/e/1FAIpQLSfXX4jZHdK3UQJHWyQrGwGekfYps356N-YmbYzi3WU8RaQ2Og/viewform?${prefillParams.toString()}`;
+    const formEl = document.getElementById('event-registration-form');
+    const fallbackPanel = document.getElementById('reg-fallback-panel');
+    const prefillLink = document.getElementById('reg-prefill-link');
+
+    if (prefillLink) prefillLink.href = prefillUrl;
+    if (formEl) formEl.classList.add('hidden');
+    if (fallbackPanel) fallbackPanel.classList.remove('hidden');
+    if (window.lucide) window.lucide.createIcons();
+
+    showToast('Connect Google Apps Script URL in app.js for automatic silent sync.', 'alert-circle');
+    return;
+  }
+
+  const btn = document.getElementById('reg-submit-btn');
+  const btnText = document.getElementById('reg-btn-text');
+  const btnIcon = document.getElementById('reg-btn-icon');
+
+  if (btn) btn.disabled = true;
+  if (btnText) btnText.innerText = 'SYNCING REGISTRATION...';
+  if (btnIcon) btnIcon.classList.add('animate-spin');
+
+  const params = new URLSearchParams();
+  params.append('attendance', attendance);
+  params.append('name', name);
+  if (source) params.append('source', source);
+  params.append('phone', phone);
+
+  try {
+    const res = await fetch(EVENT_APPS_SCRIPT_URL, {
+      method: 'POST',
+      body: params
+    });
+
+    const rawText = await res.text();
+    let data = null;
+    try {
+      data = JSON.parse(rawText);
+    } catch (_) {
+      // Non-JSON HTML response (e.g., 403 Access Denied if Web App access != Anyone)
+    }
+
+    if (res.status === 403 || (!data && rawText.includes('Access denied'))) {
+      throw new Error('Apps Script access denied (HTTP 403). Set Web App "Who has access" to "Anyone".');
+    }
+    if (!res.ok || !data || !data.ok) {
+      throw new Error((data && data.error) ? data.error : `Submission failed (HTTP ${res.status})`);
+    }
+
+    const formEl = document.getElementById('event-registration-form');
+    const successPanel = document.getElementById('reg-success-panel');
+    const successSummary = document.getElementById('reg-success-summary');
+
+    if (formEl) formEl.classList.add('hidden');
+    if (successPanel) successPanel.classList.remove('hidden');
+    if (successSummary) {
+      successSummary.innerText = `Thank you, ${name}! Your response ("${attendance.replace('  ', ' ')}") has been recorded directly into the Google Form for My 2027: Make It Happen Night.`;
+    }
+    if (window.lucide) window.lucide.createIcons();
+
+    playUiSound('success');
+    showToast('Registration synced to Google Form!', 'check-circle');
+  } catch (err) {
+    const msg = (err && err.message) ? err.message : 'Network error';
+    const displayMsg = msg.toLowerCase().includes('failed to fetch')
+      ? 'Apps Script access blocked (403/CORS). Ensure Web App "Who has access" is set to "Anyone".'
+      : msg;
+    showToast(`Could not save registration: ${displayMsg}`, 'alert-circle');
+  } finally {
+    if (btn) btn.disabled = false;
+    if (btnText) btnText.innerText = 'COMPLETE REGISTRATION';
+    if (btnIcon) btnIcon.classList.remove('animate-spin');
+  }
+}
+
+function editEventRegistration() {
+  playUiSound('click');
+  const formEl = document.getElementById('event-registration-form');
+  const fallbackPanel = document.getElementById('reg-fallback-panel');
+  if (fallbackPanel) fallbackPanel.classList.add('hidden');
+  if (formEl) formEl.classList.remove('hidden');
+}
+
+function resetEventRegistration() {
+  playUiSound('click');
+  const formEl = document.getElementById('event-registration-form');
+  const successPanel = document.getElementById('reg-success-panel');
+  const fallbackPanel = document.getElementById('reg-fallback-panel');
+
+  if (formEl) {
+    formEl.reset();
+    formEl.classList.remove('hidden');
+  }
+  if (successPanel) successPanel.classList.add('hidden');
+  if (fallbackPanel) fallbackPanel.classList.add('hidden');
+}
+
+function copyEventField(value, label) {
+  playUiSound('click');
+  navigator.clipboard.writeText(value).then(() => {
+    showToast(`${label} copied: ${value}`, 'check-circle');
+    playUiSound('success');
+  }).catch(() => {
+    showToast(`${label}: ${value}`, 'copy');
+  });
+}
+
+function updateEventChecklist() {
+  playUiSound('click');
+  const checks = document.querySelectorAll('.event-check');
+  const total = checks.length;
+  const done = Array.from(checks).filter(c => c.checked).length;
+  const badge = document.getElementById('event-checklist-progress');
+
+  if (badge) {
+    badge.innerText = `${done} / ${total} DONE`;
+    if (done === total && total > 0) {
+      badge.classList.add('text-emerald-300', 'border-emerald-500/40');
+      badge.classList.remove('text-cyan-300');
+      playUiSound('success');
+      showToast('All 4 steps complete! Ready for the 60s pitch.', 'award');
+    } else {
+      badge.classList.remove('text-emerald-300', 'border-emerald-500/40');
+      badge.classList.add('text-cyan-300');
+    }
+  }
 }
 
 /* ==========================================================================
@@ -1297,6 +1546,20 @@ window.addEventListener('click', (e) => {
   if (e.target === modal) closeProjectModal();
   const resModal = document.getElementById('resume-modal');
   if (e.target === resModal) closeResumeModal();
+  const evtModal = document.getElementById('event-modal');
+  if (e.target === evtModal) closeEventModal();
+});
+
+// Close active modals with Escape key
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const evtModal = document.getElementById('event-modal');
+    if (evtModal && !evtModal.classList.contains('hidden')) closeEventModal();
+    const modal = document.getElementById('project-modal');
+    if (modal && !modal.classList.contains('hidden')) closeProjectModal();
+    const resModal = document.getElementById('resume-modal');
+    if (resModal && !resModal.classList.contains('hidden')) closeResumeModal();
+  }
 });
 
 // Interactive Project Sandbox Simulator
@@ -1569,7 +1832,7 @@ function toggleHeroVideoSound() {
    16. DYNAMIC CLICK RIPPLE WAVE SYSTEM
    ========================================================================== */
 document.addEventListener('click', (e) => {
-  const target = e.target.closest('button, a.chrome-border, a[href="#projects"], .skill-filter-btn, #submit-btn');
+  const target = e.target.closest('button, a.chrome-border, a[href="#projects"], .skill-filter-btn, .event-filter-btn, #submit-btn, #reg-submit-btn');
   if (!target) return;
 
   const rect = target.getBoundingClientRect();

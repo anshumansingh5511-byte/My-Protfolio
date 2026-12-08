@@ -168,16 +168,20 @@
         </a>
 
         <!-- Center: Minimal Navigation Links (Desktop) -->
-        <nav class="hidden md:flex items-center space-x-7 px-6 py-2.5 rounded-full chrome-border shadow-lg" id="desktop-nav">
-          <a href="#hero" class="nav-link text-xs font-mono-display tracking-[0.2em] text-white hover:text-zinc-300 transition-colors uppercase flex items-center space-x-1 active" data-section="hero">
+        <nav class="hidden md:flex items-center space-x-5 lg:space-x-6 px-5 lg:px-6 py-2.5 rounded-full chrome-border shadow-lg" id="desktop-nav">
+          <a href="#hero" class="nav-link text-xs font-mono-display tracking-[0.18em] text-white hover:text-zinc-300 transition-colors uppercase flex items-center space-x-1 active" data-section="hero">
             <span class="nav-dot w-1.5 h-1.5 rounded-full bg-white inline-block mr-1"></span>
             <span>HOME</span>
           </a>
-          <a href="#about" class="nav-link text-xs font-mono-display tracking-[0.2em] text-zinc-400 hover:text-white transition-colors uppercase" data-section="about">ABOUT</a>
-          <a href="#skills" class="nav-link text-xs font-mono-display tracking-[0.2em] text-zinc-400 hover:text-white transition-colors uppercase" data-section="skills">SKILLS</a>
-          <a href="#projects" class="nav-link text-xs font-mono-display tracking-[0.2em] text-zinc-400 hover:text-white transition-colors uppercase" data-section="projects">PROJECTS</a>
-          <a href="#experience" class="nav-link text-xs font-mono-display tracking-[0.2em] text-zinc-400 hover:text-white transition-colors uppercase" data-section="experience">EXPERIENCE</a>
-          <a href="#contact" class="nav-link text-xs font-mono-display tracking-[0.2em] text-zinc-400 hover:text-white transition-colors uppercase" data-section="contact">CONTACT</a>
+          <a href="#about" class="nav-link text-xs font-mono-display tracking-[0.18em] text-zinc-400 hover:text-white transition-colors uppercase" data-section="about">ABOUT</a>
+          <a href="#skills" class="nav-link text-xs font-mono-display tracking-[0.18em] text-zinc-400 hover:text-white transition-colors uppercase" data-section="skills">SKILLS</a>
+          <a href="#projects" class="nav-link text-xs font-mono-display tracking-[0.18em] text-zinc-400 hover:text-white transition-colors uppercase" data-section="projects">PROJECTS</a>
+          <a href="#experience" class="nav-link text-xs font-mono-display tracking-[0.18em] text-zinc-400 hover:text-white transition-colors uppercase" data-section="experience">EXPERIENCE</a>
+          <a href="#live-events" class="nav-link text-xs font-mono-display tracking-[0.18em] text-zinc-400 hover:text-white transition-colors uppercase flex items-center space-x-1.5" data-section="live-events">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>LIVE EVENTS</span>
+          </a>
+          <a href="#contact" class="nav-link text-xs font-mono-display tracking-[0.18em] text-zinc-400 hover:text-white transition-colors uppercase" data-section="contact">CONTACT</a>
         </nav>
 
         <!-- Right: Audio, Status Badge, Resume CTA & Mobile Toggle -->
@@ -254,8 +258,15 @@
               <span>05 // EXPERIENCE</span>
               <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
             </a>
+            <a href="#live-events" onclick="toggleMobileDrawer()" class="text-sm font-mono-display tracking-[0.2em] text-emerald-300 py-2 border-b border-white/5 uppercase flex items-center justify-between">
+              <span class="flex items-center space-x-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>06 // LIVE EVENTS</span>
+              </span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
+            </a>
             <a href="#contact" onclick="toggleMobileDrawer()" class="text-sm font-mono-display tracking-[0.2em] text-zinc-300 py-2 uppercase flex items-center justify-between">
-              <span>06 // CONTACT</span>
+              <span>07 // CONTACT</span>
               <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
             </a>
           </nav>
@@ -1028,6 +1039,326 @@
 
 
     <!-- ========================================== -->
+    <!-- 8B. LIVE EVENTS & CAMPUS SHOWCASES -->
+    <!-- ========================================== -->
+    <section id="live-events" class="relative z-20 py-24 px-6 md:px-12 border-t border-white/5">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <div class="flex items-center space-x-2 text-xs font-mono-display text-emerald-400 tracking-[0.2em] uppercase mb-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>FEATURED GOOGLE EVENT // LIVE NOW</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold chrome-text font-syne">LIVE EVENTS</h2>
+          </div>
+
+          <p class="text-xs font-mono-display text-zinc-400 tracking-widest uppercase">
+            [ CLICK CARD TO VIEW FULL DETAILS &amp; PARTICIPATE ]
+          </p>
+        </div>
+
+        <!-- Single Clickable Square Live Event Preview Card -->
+        <div class="flex justify-center md:justify-start">
+          <div onclick="openEventModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openEventModal();}" class="w-full max-w-[400px] aspect-square chrome-border rounded-3xl overflow-hidden group hover:border-cyan-400/50 transition-all duration-500 cursor-pointer bg-gradient-to-br from-cyan-500/[0.07] via-black/80 to-emerald-500/[0.06] flex flex-col justify-between">
+
+            <!-- Top Visual Banner with Official Google Logo -->
+            <div class="h-44 sm:h-48 bg-gradient-to-br from-zinc-900 via-black to-zinc-950 relative overflow-hidden flex items-center justify-center border-b border-white/10 shrink-0">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(66,133,244,0.18)_0%,rgba(52,168,83,0.1)_45%,transparent_75%)]"></div>
+
+              <!-- Official Google 'G' Logo Badge -->
+              <div class="w-20 h-20 rounded-2xl bg-white/95 shadow-[0_0_30px_rgba(255,255,255,0.22)] flex items-center justify-center transform group-hover:scale-110 transition-transform duration-500 relative z-10">
+                <svg class="w-11 h-11" viewBox="0 0 24 24" aria-label="Google Logo">
+                  <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                  <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                </svg>
+              </div>
+
+              <!-- Top Status Badges -->
+              <div class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md chrome-badge text-[10px] font-mono-display text-zinc-200 tracking-wider uppercase flex items-center space-x-1.5 z-10">
+                <span>GOOGLE EVENT</span>
+              </div>
+              <div class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-mono-display text-emerald-300 flex items-center space-x-1.5 z-10">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>LIVE</span>
+              </div>
+              <div class="absolute bottom-3 left-3.5 px-2.5 py-0.5 rounded-md chrome-badge text-[10px] font-mono-display text-cyan-300 z-10">
+                GID: 13754
+              </div>
+              <div class="absolute bottom-3 right-3.5 px-2.5 py-0.5 rounded-md chrome-badge text-[10px] font-mono-display text-amber-300 z-10">
+                PIXEL 11
+              </div>
+            </div>
+
+            <!-- Bottom Summary Content -->
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                <h3 class="text-lg sm:text-xl font-extrabold font-syne text-white group-hover:text-cyan-300 transition-colors flex items-center justify-between gap-2">
+                  <span class="leading-tight">My 2027: Make It Happen Night</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-400 group-hover:text-white shrink-0 transition-colors"></i>
+                </h3>
+                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-3">
+                  Plan your 2027 with Google Gemini, build your vision board &amp; 3–6 hook track, and pitch in 60s. Click for full rules, links &amp; rewards.
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between pt-3 border-t border-white/10 text-[10px] font-mono-display gap-2">
+                <button type="button" onclick="event.stopPropagation(); goToEventRegistration();" class="px-3 py-1.5 rounded-lg bg-white text-black font-bold uppercase tracking-wider hover:bg-zinc-200 transition-all flex items-center space-x-1 cursor-pointer">
+                  <span>REGISTER NOW</span>
+                  <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                </button>
+                <span class="text-cyan-300 group-hover:text-white uppercase tracking-wider flex items-center space-x-1 transition-colors">
+                  <span>OPEN DETAILS</span>
+                  <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ========================================== -->
+    <!-- 8C. EVENT REGISTRATION SECTION (REVEALED ON REGISTER CLICK) -->
+    <!-- ========================================== -->
+    <section id="event-registration" style="display: none;" class="hidden opacity-0 relative z-20 py-24 px-6 md:px-12 border-t border-white/5 transition-opacity duration-500">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-end mb-6">
+          <button type="button" onclick="closeEventRegistration()" class="px-4 py-2 rounded-full chrome-border hover:bg-white/10 text-xs font-mono-display uppercase tracking-widest text-zinc-300 hover:text-white flex items-center space-x-2 cursor-pointer transition-all">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            <span>CLOSE REGISTRATION</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+          <!-- Left Column: Event Registration Briefing -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="flex items-center space-x-2 text-xs font-mono-display text-emerald-400 tracking-[0.2em] uppercase">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>EVENT REGISTRATION // DIRECT SYNC</span>
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl font-extrabold chrome-text font-syne leading-tight">
+              REGISTER YOUR SLOT
+            </h2>
+
+            <p class="text-sm text-cyan-300 font-medium">
+              My 2027: Make It Happen Night — Google Student Ambassador Event
+            </p>
+
+            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              Everyone says <span class="text-white font-medium">'New Year, new goals'</span> — be the one who is actually ready. Plan your 2027 with Google Gemini and turn your goals into a striking vision board and 3–6 hook motivation tracks. Pitch your vision in 60 seconds.
+            </p>
+
+            <div class="space-y-3 pt-2">
+              <div class="chrome-border p-4 rounded-xl flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-lg chrome-badge flex items-center justify-center text-cyan-400 shrink-0">
+                  <i data-lucide="video" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="text-[10px] font-mono-display text-zinc-500 uppercase tracking-wider">VENUE &amp; FORMAT</div>
+                  <div class="text-xs font-mono-display text-white">Online via Google Meet (Link shared via email)</div>
+                </div>
+              </div>
+
+              <div class="chrome-border p-4 rounded-xl flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-lg chrome-badge flex items-center justify-center text-amber-400 shrink-0">
+                  <i data-lucide="trophy" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="text-[10px] font-mono-display text-zinc-500 uppercase tracking-wider">NATIONAL REWARD &amp; CERTIFICATE</div>
+                  <div class="text-xs font-mono-display text-white">Google Pixel 11 + Official Participation Certificate</div>
+                </div>
+              </div>
+
+              <div class="chrome-border p-4 rounded-xl flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <div class="w-9 h-9 rounded-lg chrome-badge flex items-center justify-center text-emerald-400 shrink-0">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="text-[10px] font-mono-display text-zinc-500 uppercase tracking-wider">GOOGLE STUDENT AMBASSADOR</div>
+                    <div class="text-xs font-mono-display text-white">Anshuman Singh · GID: <span class="text-cyan-300 font-bold">13754</span></div>
+                  </div>
+                </div>
+                <button type="button" onclick="openEventModal()" class="px-3 py-1.5 rounded-lg chrome-border hover:bg-white/10 text-[10px] font-mono-display uppercase tracking-wider text-cyan-300 hover:text-white cursor-pointer">
+                  RULES &amp; GUIDE
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Registration Form Synced Directly with Google Form -->
+          <div class="lg:col-span-7">
+            <div id="event-reg-card" class="chrome-border p-6 sm:p-8 rounded-3xl bg-black/50 backdrop-blur-xl transition-all duration-500">
+
+              <div class="flex items-center justify-between pb-5 border-b border-white/10 mb-6">
+                <span class="text-xs font-mono-display text-zinc-400 uppercase tracking-widest flex items-center space-x-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span>PARTICIPANT REGISTRATION FORM</span>
+                </span>
+                <span class="text-[10px] font-mono-display text-cyan-300 uppercase tracking-wider">* REQUIRED QUESTION</span>
+              </div>
+
+              <!-- Registration Form -->
+              <form id="event-registration-form" onsubmit="handleEventRegistration(event)" class="space-y-6">
+
+                <!-- Q1: Will you attend the event (Required) -->
+                <div id="reg-attendance-group" class="space-y-2.5 rounded-2xl transition-all duration-300">
+                  <label class="text-[11px] font-mono-display text-zinc-300 uppercase tracking-wider block">
+                    WILL YOU ATTEND THE EVENT <span class="text-cyan-400">*</span>
+                  </label>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="relative cursor-pointer block">
+                      <input type="radio" name="reg-attendance" value="Yes,  I'll be there" class="peer sr-only">
+                      <div class="chrome-border reg-card-yes p-4 rounded-xl flex items-center space-x-3 transition-all">
+                        <span class="reg-radio-ring w-4 h-4 rounded-full border border-white/40 flex items-center justify-center shrink-0 transition-colors">
+                          <span class="w-2 h-2 rounded-full bg-emerald-400 opacity-0 transition-opacity reg-dot"></span>
+                        </span>
+                        <span class="text-xs font-mono-display text-zinc-200 font-medium">Yes, I'll be there</span>
+                      </div>
+                    </label>
+
+                    <label class="relative cursor-pointer block">
+                      <input type="radio" name="reg-attendance" value="Sorry, can't make it" class="peer sr-only">
+                      <div class="chrome-border reg-card-no p-4 rounded-xl flex items-center space-x-3 transition-all">
+                        <span class="reg-radio-ring w-4 h-4 rounded-full border border-white/40 flex items-center justify-center shrink-0 transition-colors">
+                          <span class="w-2 h-2 rounded-full bg-amber-400 opacity-0 transition-opacity reg-dot"></span>
+                        </span>
+                        <span class="text-xs font-mono-display text-zinc-200 font-medium">Sorry, can't make it</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Q2 & Q4: Your Name & Your Phone Number -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="space-y-1.5">
+                    <label for="reg-name" class="text-[11px] font-mono-display text-zinc-300 uppercase tracking-wider block">
+                      YOUR NAME <span class="text-cyan-400">*</span>
+                    </label>
+                    <input type="text" id="reg-name" required placeholder="Enter your full name" class="w-full px-4 py-3 rounded-xl bg-zinc-950/70 border border-white/10 focus:border-cyan-400/70 focus:outline-none text-xs font-mono-display text-white transition-colors">
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label for="reg-phone" class="text-[11px] font-mono-display text-zinc-300 uppercase tracking-wider block">
+                      YOUR PHONE NUMBER <span class="text-cyan-400">*</span>
+                    </label>
+                    <input type="tel" id="reg-phone" required placeholder="+91 XXXXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-zinc-950/70 border border-white/10 focus:border-cyan-400/70 focus:outline-none text-xs font-mono-display text-white transition-colors">
+                  </div>
+                </div>
+
+                <!-- Q3: How did you hear about this event? -->
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <label class="text-[11px] font-mono-display text-zinc-300 uppercase tracking-wider block">
+                      HOW DID YOU HEAR ABOUT THIS EVENT?
+                    </label>
+                    <button type="button" onclick="clearRegSource()" class="text-[10px] font-mono-display text-zinc-500 hover:text-zinc-300 uppercase cursor-pointer">
+                      Clear selection
+                    </button>
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <label class="relative cursor-pointer block">
+                      <input type="radio" name="reg-source" value="Website" class="peer sr-only">
+                      <div class="chrome-border p-3 rounded-xl text-center transition-all peer-checked:border-cyan-400 peer-checked:bg-cyan-500/15 peer-checked:text-white">
+                        <span class="text-xs font-mono-display text-zinc-300">Website</span>
+                      </div>
+                    </label>
+                    <label class="relative cursor-pointer block">
+                      <input type="radio" name="reg-source" value="Friend" class="peer sr-only">
+                      <div class="chrome-border p-3 rounded-xl text-center transition-all peer-checked:border-cyan-400 peer-checked:bg-cyan-500/15 peer-checked:text-white">
+                        <span class="text-xs font-mono-display text-zinc-300">Friend</span>
+                      </div>
+                    </label>
+                    <label class="relative cursor-pointer block">
+                      <input type="radio" name="reg-source" value="College" class="peer sr-only">
+                      <div class="chrome-border p-3 rounded-xl text-center transition-all peer-checked:border-cyan-400 peer-checked:bg-cyan-500/15 peer-checked:text-white">
+                        <span class="text-xs font-mono-display text-zinc-300">College</span>
+                      </div>
+                    </label>
+                    <label class="relative cursor-pointer block">
+                      <input type="radio" name="reg-source" value="Advertisement" class="peer sr-only">
+                      <div class="chrome-border p-3 rounded-xl text-center transition-all peer-checked:border-cyan-400 peer-checked:bg-cyan-500/15 peer-checked:text-white">
+                        <span class="text-xs font-mono-display text-zinc-300">Advertisement</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="reg-submit-btn" class="w-full py-4 rounded-xl bg-white hover:bg-zinc-200 text-black font-bold text-xs tracking-[0.25em] font-mono-display uppercase transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] flex items-center justify-center space-x-2 cursor-pointer">
+                  <span id="reg-btn-text">COMPLETE REGISTRATION</span>
+                  <i data-lucide="send" id="reg-btn-icon" class="w-4 h-4"></i>
+                </button>
+              </form>
+
+              <!-- Success State Panel (Shown after verified Google Apps Script submission) -->
+              <div id="reg-success-panel" class="hidden space-y-6 py-4 text-center">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center mx-auto text-emerald-400">
+                  <i data-lucide="check-circle" class="w-8 h-8"></i>
+                </div>
+                <div class="space-y-2">
+                  <div class="text-[11px] font-mono-display text-emerald-400 uppercase tracking-widest">RESPONSE RECORDED</div>
+                  <h3 class="text-2xl font-extrabold font-syne text-white">Registration Submitted!</h3>
+                  <p class="text-xs text-zinc-300 max-w-md mx-auto leading-relaxed" id="reg-success-summary">
+                    Thank you for registering! Your response has been recorded for My 2027: Make It Happen Night.
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  <a href="https://chat.whatsapp.com/HfPfzXecsof62U6hFcvVZy" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 hover:bg-emerald-500/25 text-emerald-300 hover:text-white text-xs font-mono-display uppercase tracking-wider flex items-center space-x-2 transition-all">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>JOIN WHATSAPP GROUP</span>
+                  </a>
+                  <button type="button" onclick="openEventModal()" class="px-5 py-2.5 rounded-xl chrome-border hover:bg-white/10 text-cyan-300 hover:text-white text-xs font-mono-display uppercase tracking-wider flex items-center space-x-2 cursor-pointer transition-all">
+                    <i data-lucide="list-checks" class="w-4 h-4"></i>
+                    <span>VIEW NEXT STEPS</span>
+                  </button>
+                  <button type="button" onclick="resetEventRegistration()" class="px-4 py-2.5 rounded-xl chrome-border hover:bg-white/10 text-zinc-400 hover:text-white text-xs font-mono-display uppercase tracking-wider cursor-pointer transition-all">
+                    REGISTER ANOTHER
+                  </button>
+                </div>
+              </div>
+
+              <!-- Bridge Pending / Pre-filled Fallback Panel (Shown until Apps Script Web App URL is connected) -->
+              <div id="reg-fallback-panel" class="hidden space-y-5 py-4 text-center">
+                <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center mx-auto text-amber-400">
+                  <i data-lucide="alert-triangle" class="w-7 h-7"></i>
+                </div>
+                <div class="space-y-2">
+                  <div class="text-[11px] font-mono-display text-amber-400 uppercase tracking-widest">GOOGLE FORM BRIDGE REQUIRED</div>
+                  <h3 class="text-xl font-extrabold font-syne text-white">Direct Background Sync Blocked by Google (401)</h3>
+                  <p class="text-xs text-zinc-300 max-w-lg mx-auto leading-relaxed">
+                    Google Forms rejects unauthenticated cross-origin POSTs (`401 Unauthorized`). Add your deployed Google Apps Script Web App URL to <code class="text-cyan-300">EVENT_APPS_SCRIPT_URL</code> in <code class="text-cyan-300">app.js</code> for automatic silent submission, or complete with your pre-filled answers below:
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                  <a id="reg-prefill-link" href="#" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-white text-black font-bold text-xs font-mono-display uppercase tracking-wider hover:bg-zinc-200 flex items-center space-x-2 transition-all">
+                    <span>CONFIRM PRE-FILLED FORM</span>
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                  </a>
+                  <button type="button" onclick="editEventRegistration()" class="px-4 py-2.5 rounded-xl chrome-border hover:bg-white/10 text-zinc-300 hover:text-white text-xs font-mono-display uppercase tracking-wider cursor-pointer transition-all">
+                    EDIT DETAILS
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ========================================== -->
     <!-- 9. CONTACT & INTERACTIVE TRANSMISSION -->
     <!-- ========================================== -->
     <section id="contact" class="relative z-20 py-24 px-6 md:px-12 border-t border-white/10 bg-black/40 backdrop-blur-xl">
@@ -1566,6 +1897,259 @@
               anshumansingh5511@gmail.com
             </a>
           </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================================== -->
+  <!-- 14. LIVE EVENT DETAIL MODAL                -->
+  <!-- ========================================== -->
+  <div id="event-modal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4 sm:p-6 transition-all duration-300">
+    <div class="chrome-border bg-[#0a0a0f]/95 w-full max-w-4xl rounded-3xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto relative shadow-2xl">
+
+      <!-- Close button -->
+      <button onclick="closeEventModal()" class="absolute top-6 right-6 w-9 h-9 rounded-full chrome-border flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer z-20" aria-label="Close Event Modal">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="space-y-8">
+
+        <!-- Header & Action Buttons -->
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 border-b border-white/10 pb-6 pr-8 lg:pr-0">
+          <div class="space-y-3 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full chrome-badge text-[10px] font-mono-display text-cyan-300 uppercase tracking-widest border border-cyan-500/30">
+                GOOGLE STUDENT AMBASSADOR EVENT
+              </span>
+              <span class="px-3 py-1 rounded-full chrome-badge text-[10px] font-mono-display text-zinc-300 uppercase tracking-widest">
+                500 NATIONAL SLOTS · 60S PITCH
+              </span>
+              <span class="px-3 py-1 rounded-full chrome-badge text-[10px] font-mono-display text-emerald-300 uppercase tracking-widest">
+                ONLINE // GOOGLE MEET
+              </span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold font-syne text-white tracking-tight">
+              My 2027: Make It Happen Night
+            </h2>
+
+            <p class="text-sm text-cyan-300 font-medium">
+              Everyone says new year, new goals — be the one who is actually ready.
+            </p>
+
+            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              Plan your 2027 with <span class="text-white font-semibold">Google Gemini</span> and turn your goals into a striking vision board and 3–6 hook motivation track. Pitch your vision in 60 seconds. Venue: Online via Google Meet (schedule &amp; link shared via email).
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 lg:w-60 pt-1 lg:pt-6">
+            <button type="button" onclick="goToEventRegistration()" class="px-4 py-2.5 rounded-xl bg-white text-black font-bold text-xs font-mono-display uppercase tracking-wider hover:bg-zinc-200 transition-all flex items-center justify-between space-x-2 cursor-pointer">
+              <span>REGISTER NOW</span>
+              <i data-lucide="user-plus" class="w-4 h-4 shrink-0"></i>
+            </button>
+            <a href="https://producttrialsurvey.geministudentambassador.com/" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl chrome-border hover:bg-white/10 text-white font-semibold text-xs font-mono-display uppercase tracking-wider transition-all flex items-center justify-between space-x-2">
+              <span>1. PRE-SURVEY FORM</span>
+              <i data-lucide="external-link" class="w-4 h-4 shrink-0"></i>
+            </a>
+            <a href="https://producttrialfeedback.geministudentambassador.com/" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl chrome-border hover:bg-white/10 text-white font-semibold text-xs font-mono-display uppercase tracking-wider transition-all flex items-center justify-between space-x-2">
+              <span>2. POST-SURVEY FORM</span>
+              <i data-lucide="external-link" class="w-4 h-4 shrink-0"></i>
+            </a>
+            <a href="https://chat.whatsapp.com/HfPfzXecsof62U6hFcvVZy" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 hover:bg-emerald-500/25 text-emerald-300 hover:text-white font-semibold text-xs font-mono-display uppercase tracking-wider transition-all flex items-center justify-between space-x-2">
+              <span>JOIN WHATSAPP GROUP</span>
+              <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+            </a>
+            <a href="https://drive.google.com/file/d/1u1rZo3y2NFFi5TRFpA4e1Quxw70BPCkH/view?usp=sharing" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl chrome-border hover:bg-white/10 text-cyan-300 hover:text-white font-semibold text-xs font-mono-display uppercase tracking-wider transition-all flex items-center justify-between space-x-2">
+              <span>PARTICIPANT GUIDE</span>
+              <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Rewards & Recognition -->
+        <div>
+          <h4 class="text-xs font-mono-display uppercase tracking-widest text-cyan-400 mb-3 flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+            <span>REWARDS &amp; RECOGNITION</span>
+          </h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="chrome-border p-4 rounded-2xl bg-black/40 flex items-start space-x-4">
+              <div class="w-10 h-10 rounded-xl chrome-badge flex items-center justify-center text-amber-400 shrink-0">
+                <i data-lucide="trophy" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-[10px] font-mono-display text-amber-400 uppercase tracking-widest">1 NATIONAL WINNER</div>
+                <h5 class="text-sm font-bold text-white mt-0.5">Google Pixel 11</h5>
+                <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
+                  Awarded to the top national 2027 vision board &amp; motivation track pitch.
+                </p>
+              </div>
+            </div>
+
+            <div class="chrome-border p-4 rounded-2xl bg-black/40 flex items-start space-x-4">
+              <div class="w-10 h-10 rounded-xl chrome-badge flex items-center justify-center text-emerald-400 shrink-0">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-[10px] font-mono-display text-emerald-400 uppercase tracking-widest">ALL PARTICIPANTS</div>
+                <h5 class="text-sm font-bold text-white mt-0.5">Google Participation Certificate</h5>
+                <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
+                  Official participation certificate from Google for everyone who submits &amp; participates.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- How It Works (4 Steps) -->
+        <div>
+          <h4 class="text-xs font-mono-display uppercase tracking-widest text-cyan-400 mb-3 flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+            <span>HOW IT WORKS (REQUIRED BEFORE MEET)</span>
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="chrome-border p-4 rounded-2xl bg-black/40 space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-md chrome-badge text-[10px] font-mono-display text-cyan-400">STEP 01</span>
+              <h5 class="text-xs font-bold text-white">Fill Pre-Survey Form</h5>
+              <p class="text-[11px] text-zinc-400 leading-relaxed">
+                Complete the official Pre-Survey Form using your Google account before building your 2027 plan.
+              </p>
+            </div>
+
+            <div class="chrome-border p-4 rounded-2xl bg-black/40 space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-md chrome-badge text-[10px] font-mono-display text-cyan-400">STEP 02</span>
+              <h5 class="text-xs font-bold text-white">Build in Google Gemini</h5>
+              <p class="text-[11px] text-zinc-400 leading-relaxed">
+                Pick your 2027 focus in Gemini, create a Google Doc (Title, Style, Color Palette, Motto), generate your Vision Board image &amp; 3–6 hook track.
+              </p>
+            </div>
+
+            <div class="chrome-border p-4 rounded-2xl bg-black/40 space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-md chrome-badge text-[10px] font-mono-display text-cyan-400">STEP 03</span>
+              <h5 class="text-xs font-bold text-white">Fill Post-Survey Form</h5>
+              <p class="text-[11px] text-zinc-400 leading-relaxed">
+                Complete the Post-Survey Feedback Form BEFORE joining the Meet using the <span class="text-white font-medium">same Google email</span>.
+              </p>
+            </div>
+
+            <div class="chrome-border p-4 rounded-2xl bg-black/40 space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-md chrome-badge text-[10px] font-mono-display text-emerald-400">STEP 04</span>
+              <h5 class="text-xs font-bold text-white">Join Meet &amp; 60s Pitch</h5>
+              <p class="text-[11px] text-zinc-400 leading-relaxed">
+                Join online on Google Meet for at least 2 minutes per email and pitch your 2027 vision in 60 seconds.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Participation Rules, Ambassador Details & Interactive Checklist -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+          <!-- Left (Col 7) -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="chrome-border p-4 rounded-2xl bg-black/40 space-y-2.5">
+              <h4 class="text-xs font-mono-display uppercase tracking-widest text-amber-400 flex items-center space-x-2">
+                <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                <span>IMPORTANT PARTICIPATION RULES</span>
+              </h4>
+              <ul class="space-y-1.5 text-xs text-zinc-300 leading-relaxed">
+                <li>
+                  <span class="text-white font-semibold">Fill All Forms With the SAME Email:</span> Use the exact same Google email address for Pre-Survey, Post-Survey, and Google Meet.
+                </li>
+                <li>
+                  <span class="text-white font-semibold">Using Multiple Accounts?</span> Fill Pre-Survey &amp; Post-Survey forms and join the Meet for at least 2 minutes per email to boost your chances.
+                </li>
+                <li>
+                  <span class="text-white font-semibold">Event Venue &amp; Meet Link:</span> Online at Google Meet — schedule and Meet link will be shared via email and inside the <a href="https://chat.whatsapp.com/HfPfzXecsof62U6hFcvVZy" target="_blank" rel="noopener" class="text-emerald-300 hover:text-white underline">WhatsApp Group</a>.
+                </li>
+              </ul>
+            </div>
+
+            <div class="chrome-border p-4 rounded-2xl bg-black/40 space-y-3">
+              <h4 class="text-xs font-mono-display uppercase tracking-widest text-cyan-400">GOOGLE STUDENT AMBASSADOR DETAILS (CLICK TO COPY)</h4>
+              <p class="text-[11px] text-zinc-400">Both survey forms ask for Ambassador details. Click any card to copy:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <button onclick="copyEventField('Anshuman Singh', 'Ambassador Name')" class="chrome-border p-3 rounded-xl text-left hover:border-cyan-400/50 transition-all flex items-center justify-between cursor-pointer">
+                  <div>
+                    <div class="text-[10px] font-mono-display text-zinc-500 uppercase">NAME</div>
+                    <div class="text-xs font-semibold text-white mt-0.5">Anshuman Singh</div>
+                  </div>
+                  <i data-lucide="copy" class="w-3.5 h-3.5 text-zinc-400 shrink-0"></i>
+                </button>
+                <button onclick="copyEventField('anshumansingh5511@gmail.com', 'Ambassador Email')" class="chrome-border p-3 rounded-xl text-left hover:border-cyan-400/50 transition-all flex items-center justify-between cursor-pointer">
+                  <div class="min-w-0 pr-2">
+                    <div class="text-[10px] font-mono-display text-zinc-500 uppercase">EMAIL</div>
+                    <div class="text-xs font-semibold text-white mt-0.5 truncate">anshumansingh5511@gmail.com</div>
+                  </div>
+                  <i data-lucide="copy" class="w-3.5 h-3.5 text-zinc-400 shrink-0"></i>
+                </button>
+                <button onclick="copyEventField('13754', 'Ambassador GID')" class="chrome-border p-3 rounded-xl text-left hover:border-cyan-400/50 transition-all flex items-center justify-between cursor-pointer">
+                  <div>
+                    <div class="text-[10px] font-mono-display text-zinc-500 uppercase">GID</div>
+                    <div class="text-xs font-semibold text-cyan-300 mt-0.5">13754</div>
+                  </div>
+                  <i data-lucide="copy" class="w-3.5 h-3.5 text-zinc-400 shrink-0"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right (Col 5): Interactive Participation Checklist -->
+          <div class="lg:col-span-5 chrome-border p-4 rounded-2xl bg-black/50 flex flex-col justify-between space-y-3">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                <h4 class="text-xs font-mono-display uppercase tracking-widest text-white">PARTICIPATION CHECKLIST</h4>
+                <span id="event-checklist-progress" class="px-2.5 py-0.5 rounded-full chrome-badge text-[10px] font-mono-display text-cyan-300">0 / 4 DONE</span>
+              </div>
+
+              <div class="space-y-2" id="event-checklist">
+                <label class="chrome-border p-2.5 rounded-xl flex items-start space-x-2.5 cursor-pointer hover:border-white/30">
+                  <input type="checkbox" onchange="updateEventChecklist()" class="event-check mt-0.5 accent-cyan-400 cursor-pointer">
+                  <div class="text-xs">
+                    <div class="font-semibold text-white">1. Fill Pre-Survey Form</div>
+                    <div class="text-[11px] text-zinc-400">Use primary Google email &amp; GID 13754.</div>
+                  </div>
+                </label>
+
+                <label class="chrome-border p-2.5 rounded-xl flex items-start space-x-2.5 cursor-pointer hover:border-white/30">
+                  <input type="checkbox" onchange="updateEventChecklist()" class="event-check mt-0.5 accent-cyan-400 cursor-pointer">
+                  <div class="text-xs">
+                    <div class="font-semibold text-white">2. Build 2027 Vision Board</div>
+                    <div class="text-[11px] text-zinc-400">Google Doc + Image + 3–6 hook track.</div>
+                  </div>
+                </label>
+
+                <label class="chrome-border p-2.5 rounded-xl flex items-start space-x-2.5 cursor-pointer hover:border-white/30">
+                  <input type="checkbox" onchange="updateEventChecklist()" class="event-check mt-0.5 accent-cyan-400 cursor-pointer">
+                  <div class="text-xs">
+                    <div class="font-semibold text-white">3. Fill Post-Survey Form</div>
+                    <div class="text-[11px] text-zinc-400">Complete BEFORE joining the Meet.</div>
+                  </div>
+                </label>
+
+                <label class="chrome-border p-2.5 rounded-xl flex items-start space-x-2.5 cursor-pointer hover:border-white/30">
+                  <input type="checkbox" onchange="updateEventChecklist()" class="event-check mt-0.5 accent-cyan-400 cursor-pointer">
+                  <div class="text-xs">
+                    <div class="font-semibold text-white">4. Join Google Meet &amp; Pitch</div>
+                    <div class="text-[11px] text-zinc-400">Stay 2+ mins per email &amp; pitch in 60s.</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="text-[11px] font-mono-display text-zinc-400 pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <a href="https://chat.whatsapp.com/HfPfzXecsof62U6hFcvVZy" target="_blank" rel="noopener" class="text-emerald-400 hover:text-white underline">
+                WhatsApp Updates →
+              </a>
+              <a href="https://drive.google.com/file/d/1u1rZo3y2NFFi5TRFpA4e1Quxw70BPCkH/view?usp=sharing" target="_blank" rel="noopener" class="text-cyan-400 hover:text-white underline">
+                Participant Guide →
+              </a>
+            </div>
+          </div>
+
         </div>
 
       </div>

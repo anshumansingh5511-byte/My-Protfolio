@@ -359,7 +359,9 @@ button,
 .btn-interactive,
 a.chrome-border,
 .skill-filter-btn,
+.event-filter-btn,
 #submit-btn,
+#reg-submit-btn,
 #audio-toggle,
 #video-sound-btn,
 #loader-sound-toggle {
@@ -378,7 +380,8 @@ a.chrome-border,
 button:hover,
 .btn-interactive:hover,
 a.chrome-border:hover,
-.skill-filter-btn:hover {
+.skill-filter-btn:hover,
+.event-filter-btn:hover {
   transform: translateY(-2.5px);
 }
 
@@ -386,7 +389,8 @@ a.chrome-border:hover,
 button:active,
 .btn-interactive:active,
 a.chrome-border:active,
-.skill-filter-btn:active {
+.skill-filter-btn:active,
+.event-filter-btn:active {
   transform: translateY(1px) scale(0.97) !important;
   transition-duration: 0.08s !important;
 }
@@ -396,7 +400,9 @@ button::before,
 a.chrome-border::before,
 .btn-interactive::before,
 .skill-filter-btn::before,
-#submit-btn::before {
+.event-filter-btn::before,
+#submit-btn::before,
+#reg-submit-btn::before {
   content: '';
   position: absolute;
   top: 0;
@@ -422,7 +428,9 @@ button:hover::before,
 a.chrome-border:hover::before,
 .btn-interactive:hover::before,
 .skill-filter-btn:hover::before,
-#submit-btn:hover::before {
+.event-filter-btn:hover::before,
+#submit-btn:hover::before,
+#reg-submit-btn:hover::before {
   opacity: 1;
   animation: buttonShimmerSweep 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -489,20 +497,24 @@ button.chrome-border:hover {
   opacity: 1;
 }
 
-/* Skills Filter Pills Interactive Transition */
-.skill-filter-btn {
+/* Skills & Event Filter Pills Interactive Transition */
+.skill-filter-btn,
+.event-filter-btn {
   border: 1px solid rgba(255, 255, 255, 0.12);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.skill-filter-btn:hover {
+.skill-filter-btn:hover,
+.event-filter-btn:hover {
   border-color: rgba(255, 255, 255, 0.5);
   box-shadow: 0 0 20px rgba(56, 189, 248, 0.28);
   transform: translateY(-2px) scale(1.05);
 }
 
 .skill-filter-btn.active,
-.skill-filter-btn.bg-white {
+.skill-filter-btn.bg-white,
+.event-filter-btn.active,
+.event-filter-btn.bg-white {
   box-shadow: 0 0 25px rgba(255, 255, 255, 0.45), 0 0 50px rgba(56, 189, 248, 0.3);
   transform: scale(1.02);
 }
@@ -579,13 +591,15 @@ button:hover i[data-lucide="file-text"] {
 }
 
 /* Form Submit Button Neon Pulse */
-#submit-btn {
+#submit-btn,
+#reg-submit-btn {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(226, 232, 240, 0.9) 100%);
   color: #000000;
   box-shadow: 0 4px 20px rgba(255, 255, 255, 0.22);
 }
 
-#submit-btn:hover {
+#submit-btn:hover,
+#reg-submit-btn:hover {
   transform: translateY(-3.5px) scale(1.02);
   box-shadow: 0 0 40px rgba(255, 255, 255, 0.6), 
               0 0 75px rgba(56, 189, 248, 0.4), 
@@ -593,9 +607,36 @@ button:hover i[data-lucide="file-text"] {
   background: #ffffff;
 }
 
-#submit-btn:hover i[data-lucide="send"] {
+#submit-btn:hover i[data-lucide="send"],
+#reg-submit-btn:hover i[data-lucide="send"] {
   color: #000000 !important;
   transform: translate(5px, -3px) rotate(-14deg) scale(1.2);
+}
+
+/* Registration Radio Selection Dot & Card Highlights */
+.peer:checked ~ div .reg-dot {
+  opacity: 1;
+}
+.peer:checked ~ .reg-card-yes {
+  border-color: rgba(52, 211, 153, 0.85) !important;
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.16) 0%, rgba(16, 185, 129, 0.05) 100%) !important;
+  box-shadow: 0 0 22px rgba(52, 211, 153, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+.peer:checked ~ .reg-card-yes .reg-radio-ring {
+  border-color: rgba(52, 211, 153, 0.9);
+}
+.peer:checked ~ .reg-card-no {
+  border-color: rgba(251, 191, 36, 0.85) !important;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.14) 0%, rgba(245, 158, 11, 0.05) 100%) !important;
+  box-shadow: 0 0 22px rgba(251, 191, 36, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+.peer:checked ~ .reg-card-no .reg-radio-ring {
+  border-color: rgba(251, 191, 36, 0.9);
+}
+.peer:checked ~ .chrome-border {
+  border-color: rgba(56, 189, 248, 0.8) !important;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0.04) 100%) !important;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.22);
 }
 
 /* Navigation Links Magnetic Underline */
